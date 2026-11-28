@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Shippori+Mincho:wght@500&display=swap">
 <style>
 /* Layout: one soft column on white — rounded name block, three doorway cards, LINE button — over a few blurred pastel shapes. */
 :root{
@@ -44,6 +45,11 @@ header{display:flex;flex-direction:column;gap:14px}
 h1{margin:0;line-height:1.1;display:flex;flex-direction:column;gap:6px}
 h1 .en{font-family:var(--f-latin);font-weight:600;font-size:52px;letter-spacing:.01em;color:var(--ink)}
 h1 .bar{display:none}
+h1 .lockup{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+h1 .logo{width:64px;height:61px;isolation:isolate;flex:0 0 auto}
+h1 .words{display:flex;flex-direction:column;gap:2px}
+h1 .words .en{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;line-height:1;letter-spacing:.05em;color:#1f3d73}
+h1 .words .ja{font-family:'Shippori Mincho',serif;font-weight:500;font-size:19px;letter-spacing:.34em;color:#1f3d73}
 h1 .fr{font-size:14px;font-weight:700;color:var(--ink);opacity:.65;letter-spacing:.06em}
 h1 .rep{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-top:6px}
 h1 .rep small{font-size:14px;font-weight:400;opacity:.7;margin-left:8px}
@@ -67,12 +73,13 @@ a.lineBtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 footer{text-align:center;font-family:var(--f-latin);font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){a.door{transition:none}a.door:hover{transform:none}}
 </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="blobs" aria-hidden="true"></div>
 <main>
   <header>
-    <h1><span class="nm">アレクート</span><span class="fr">à l'écoute　耳を傾けることから。</span><span class="rep">代表　千綿 紘子<small>ちわた ひろこ</small></span></h1>
+    <h1><span class="lockup"><svg class="logo" viewBox="0 0 84 80" aria-hidden="true"><path d="M32 4 C 10 12, 2 38, 12 58 C 20 74, 42 80, 60 72 C 42 70, 27 58, 25 42 C 23 27, 26 14, 32 4 Z" fill="#c3d0e8" style="mix-blend-mode:multiply"/><path d="M50 30 C 61 29, 68 38, 66 48 C 64 57, 55 62, 46 60 C 37 58, 33 50, 35 42 C 37 35, 43 31, 50 30 Z" fill="#2f5aa8" style="mix-blend-mode:multiply"/></svg><span class="words"><span class="en">alecoute</span><span class="ja">アレクート</span></span></span><span class="fr">à l'écoute　耳を傾けることから。</span><span class="rep">代表　千綿 紘子<small>ちわた ひろこ</small></span></h1>
     <p class="intro">子どもの世界を親子で知り、学ぶことを好きになるための、教材と保護者の場をつくっています。</p>
   </header>
 
