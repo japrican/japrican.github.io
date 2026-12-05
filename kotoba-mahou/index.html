@@ -280,6 +280,14 @@ details>summary::-webkit-details-marker{display:none}
 .tn-n{font-size:14px;color:var(--ink);margin-top:10px;line-height:1.65}
 .tn-g{font-size:15px;font-weight:900;color:var(--brown);margin:18px 4px 8px;display:flex;align-items:center;gap:8px}
 .tn-g::after{content:"";flex:1;height:2px;background:#e4dcf3;border-radius:2px}
+
+.bgm{margin-left:auto;flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:#efe9fa;color:var(--brown);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;position:relative}
+.bgm svg{width:20px;height:20px}
+.bgm.off{opacity:.55}
+.bgm.off::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
+.bgm.on{background:#e0b75a;color:#fff}
+header.home .in{position:relative}
+header.home .bgm{position:absolute;right:0;top:0}
 </style>
 </head>
 <body>
@@ -686,14 +694,26 @@ function vTeacher(){
     <a class="btn ghost" href="${CONFIG.links.blog}">公式ブログ</a></div>`;
 }
 
+
+const BGM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+let bgm=null,bgmOn=false;
+function bgmBtn(){return `<button class="bgm ${bgmOn?'on':'off'}" data-act="bgm" aria-pressed="${bgmOn}" aria-label="Mama Caféソング ${bgmOn?'オン':'オフ'}">${BGM_SVG}</button>`;}
+function bgmSet(on){
+  if(on){
+    if(!bgm){bgm=new Audio('song.mp3');bgm.loop=true;bgm.volume=.5;}
+    const p=bgm.play(); if(p&&p.catch)p.catch(()=>{bgmOn=false;bgmPaint();});
+  }else if(bgm){bgm.pause();}
+  bgmOn=on; st.bgm=on; save(); bgmPaint();
+}
+function bgmPaint(){document.querySelectorAll('.bgm').forEach(b=>{b.className='bgm '+(bgmOn?'on':'off');b.setAttribute('aria-pressed',bgmOn);b.setAttribute('aria-label','Mama Caféソング '+(bgmOn?'オン':'オフ'));});}
 function render(){
   const sub=(tab==='say'&&sceneId)||(tab==='teacher'&&cafeOpen)||(tab==='home'&&nowOpen);
   const homeTop=tab==='home'&&!nowOpen;
   const TAG='困ったら、魔法をさがしにきてね';
   document.querySelector('header').classList.toggle('home',homeTop);
   document.getElementById('hdr').innerHTML = homeTop
-    ? `${wizVideo('wave',104)}<div class="htxt"><h1>困ったら、<br>魔法をさがしにきてね</h1></div>`
-    : (sub?`<button class="back" data-act="back">←</button>`:`<span class="logo"><img src="${ASSETS.face}" alt=""></span>`)+`<h1>${TAG}</h1>`;
+    ? `${wizVideo('wave',104)}<div class="htxt"><h1>困ったら、<br>魔法をさがしにきてね</h1></div>${bgmBtn()}`
+    : (sub?`<button class="back" data-act="back">←</button>`:`<span class="logo"><img src="${ASSETS.face}" alt=""></span>`)+`<h1>${TAG}</h1>`+bgmBtn();
   document.getElementById('app').innerHTML={home:vHome,say:vSay,chat:vChat,words:vWords,teacher:vTeacher}[tab]();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   playVideos();
@@ -729,6 +749,7 @@ document.addEventListener('click',e=>{
     case 'now': tab='home'; nowOpen=true; render(); scrollTo(0,0); break;
     case 'cafe': tab='teacher'; sceneId=null; cafeOpen=true; render(); scrollTo(0,0); break;
     case 'fav': {const i=st.fav.indexOf(sceneId); i<0?st.fav.push(sceneId):st.fav.splice(i,1); save(); render(); break;}
+    case 'bgm': bgmSet(!bgmOn); toast(bgmOn?'Mama Caféソング オン':'オフにしました'); break;
     case 'next': chatIdx++; render(); break;
     case 'beyond': go('words'); setTimeout(()=>{const e=document.getElementById('beyond'); if(e) e.scrollIntoView({behavior:'smooth',block:'start'});},50); break;
     case 'copy': {const s=SCENES.find(x=>x.id===sceneId); const ok=()=>toast('コピーしました');
@@ -737,6 +758,7 @@ document.addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=svgIc(el.dataset.ic,23));
 render();
+if(st.bgm){const k=e=>{document.removeEventListener('pointerdown',k,true);if(!e.target.closest('.bgm'))bgmSet(true);};document.addEventListener('pointerdown',k,true);}
 </script>
 </body>
 </html>
